@@ -1,0 +1,1807 @@
+.class public final Lcom/geode/launcher/GeometryDashActivity;
+.super Lwf;
+.source "r8-map-id-5d8fc52d66942ace57f8455fb13e798d78beac5af000c7ba8f539e1ead80a38d"
+
+# interfaces
+.implements Lorg/cocos2dx/lib/Cocos2dxHelper$Cocos2dxHelperListener;
+.implements Lps0;
+
+
+# static fields
+.field public static final Q:I
+
+
+# instance fields
+.field public G:Lorg/cocos2dx/lib/Cocos2dxGLSurfaceView;
+
+.field public H:Z
+
+.field public I:Z
+
+.field public J:Z
+
+.field public K:Lnb0;
+
+.field public L:Z
+
+.field public M:Ljava/lang/Integer;
+
+.field public N:F
+
+.field public O:F
+
+.field public P:Z
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 4
+
+    .line 1
+    invoke-direct {p0}, Lwf;-><init>()V
+
+    .line 4
+    iget-object v0, p0, Lrz;->i:Ldh;
+
+    .line 6
+    iget-object v0, v0, Ldh;->h:Ljava/lang/Object;
+
+    .line 8
+    check-cast v0, Ldh;
+
+    .line 10
+    new-instance v1, Luf;
+
+    invoke-direct {v1, p0}, Luf;-><init>(Lcom/geode/launcher/GeometryDashActivity;)V
+
+    .line 15
+    const-string v2, "androidx:appcompat"
+
+    invoke-virtual {v0, v2, v1}, Ldh;->I(Ljava/lang/String;Lof2;)V
+
+    .line 20
+    new-instance v0, Lvf;
+
+    invoke-direct {v0, p0}, Lvf;-><init>(Lcom/geode/launcher/GeometryDashActivity;)V
+
+    .line 25
+    invoke-virtual {p0, v0}, Lrz;->h(Law1;)V
+
+    .line 28
+    sget-object v0, Lnb0;->g:Lnb0;
+
+    .line 30
+    iput-object v0, p0, Lcom/geode/launcher/GeometryDashActivity;->K:Lnb0;
+
+    .line 32
+    const/high16 v0, 0x3f800000  # 1.0f
+
+    iput v0, p0, Lcom/geode/launcher/GeometryDashActivity;->O:F
+
+    .line 36
+    return-void
+.end method
+
+.method public static final w(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
+    .registers 6
+
+    const/4 v1, 0x0
+
+    .line 1
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 4
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 7
+    invoke-virtual {p1}, Landroid/view/WindowInsets;->getDisplayCutout()Landroid/view/DisplayCutout;
+
+    move-result-object v0
+
+    .line 10
+    if-eqz v0, :cond_2a
+
+    .line 13
+    invoke-virtual {v0}, Landroid/view/DisplayCutout;->getSafeInsetLeft()I
+
+    move-result v1
+
+    .line 16
+    invoke-virtual {v0}, Landroid/view/DisplayCutout;->getSafeInsetTop()I
+
+    move-result v2
+
+    .line 20
+    invoke-virtual {v0}, Landroid/view/DisplayCutout;->getSafeInsetRight()I
+
+    move-result v3
+
+    .line 24
+    invoke-virtual {v0}, Landroid/view/DisplayCutout;->getSafeInsetBottom()I
+
+    move-result v0
+
+    .line 28
+    invoke-virtual {p0, v1, v2, v3, v0}, Landroid/view/View;->setPadding(IIII)V
+
+    .line 37
+    :goto_20
+    sget-object v0, Lorg/cocos2dx/lib/Cocos2dxGLSurfaceView;->Companion:Lorg/cocos2dx/lib/Cocos2dxGLSurfaceView$Companion;
+
+    .line 39
+    invoke-virtual {v0, p1}, Lorg/cocos2dx/lib/Cocos2dxGLSurfaceView$Companion;->onKeyboardInsets(Landroid/view/WindowInsets;)V
+
+    .line 42
+    invoke-static {}, Lbz2;->a()Landroid/view/WindowInsets;
+
+    move-result-object v0
+
+    .line 45
+    return-object v0
+
+    .line 33
+    :cond_2a
+    invoke-virtual {p0, v1, v1, v1, v1}, Landroid/view/View;->setPadding(IIII)V
+
+    goto :goto_20
+.end method
+
+
+# virtual methods
+.method public final onCreate(Landroid/os/Bundle;)V
+    .registers 16
+
+    const/16 v13, 0x1e
+
+    const/4 v12, 0x2
+
+    const/4 v2, 0x0
+
+    const/4 v4, 0x1
+
+    const/4 v6, 0x0
+
+    .line 1
+    const/16 v0, 0xb
+
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->setRequestedOrientation(I)V
+
+    .line 12
+    sget-object v0, Lji;->l:Lji;
+
+    .line 14
+    if-nez v0, :cond_1f
+
+    .line 16
+    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    .line 19
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 25
+    new-instance v0, Lji;
+
+    const/16 v3, 0x13
+
+    invoke-direct {v0, v1, v3}, Lji;-><init>(Landroid/content/Context;B)V
+
+    .line 30
+    sput-object v0, Lji;->l:Lji;
+
+    .line 32
+    :cond_1f
+    invoke-virtual {v0}, Lji;->q()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 36
+    invoke-virtual {p0, v0, v6}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    .line 41
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 45
+    new-instance v3, Ls52;
+
+    invoke-direct {v3, v0}, Ls52;-><init>(Landroid/content/SharedPreferences;)V
+
+    .line 50
+    sget-object v0, Lr52;->p:Lr52;
+
+    .line 52
+    invoke-virtual {v3, v0}, Ls52;->b(Lr52;)I
+
+    move-result v0
+
+    .line 55
+    sget-object v1, Lnb0;->f:Ly5;
+
+    .line 58
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 61
+    sget-object v1, Lnb0;->i:Lnb0;
+
+    .line 63
+    if-eq v0, v4, :cond_c8
+
+    .line 67
+    if-eq v0, v12, :cond_c5
+
+    .line 69
+    sget-object v0, Lnb0;->g:Lnb0;
+
+    .line 76
+    :goto_42
+    iput-object v0, p0, Lcom/geode/launcher/GeometryDashActivity;->K:Lnb0;
+
+    .line 78
+    sget-object v0, Lr52;->t:Lr52;
+
+    .line 80
+    invoke-virtual {v3, v0}, Ls52;->c(Lr52;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 83
+    if-nez v0, :cond_4e
+
+    .line 86
+    const-string v0, "16_9"
+
+    .line 88
+    :cond_4e
+    invoke-virtual {v0}, Ljava/lang/String;->hashCode()I
+
+    move-result v5
+
+    .line 91
+    const v7, 0xc3a3
+
+    if-eq v5, v7, :cond_d8
+
+    .line 97
+    const v7, 0xcee8
+
+    if-eq v5, v7, :cond_cc
+
+    .line 102
+    const v7, 0x2cc7679
+
+    if-ne v5, v7, :cond_e0
+
+    .line 107
+    const-string v5, "16_10"
+
+    invoke-virtual {v0, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    .line 112
+    if-eqz v0, :cond_e0
+
+    .line 115
+    const v0, 0x3fcccccd  # 1.6f
+
+    .line 145
+    :goto_6c
+    iput v0, p0, Lcom/geode/launcher/GeometryDashActivity;->N:F
+
+    .line 147
+    sget-object v0, Lr52;->u:Lr52;
+
+    .line 149
+    invoke-virtual {v3, v0}, Ls52;->b(Lr52;)I
+
+    move-result v0
+
+    .line 152
+    int-to-float v0, v0
+
+    .line 154
+    const/high16 v5, 0x42c80000  # 100.0f
+
+    div-float/2addr v0, v5
+
+    .line 157
+    iput v0, p0, Lcom/geode/launcher/GeometryDashActivity;->O:F
+
+    .line 159
+    sget-object v0, Lr52;->v:Lr52;
+
+    .line 161
+    invoke-virtual {v3, v0}, Ls52;->a(Lr52;)Z
+
+    move-result v0
+
+    .line 164
+    iput-boolean v0, p0, Lcom/geode/launcher/GeometryDashActivity;->P:Z
+
+    .line 167
+    sget-object v0, Lr52;->w:Lr52;
+
+    .line 169
+    invoke-virtual {v3, v0}, Ls52;->b(Lr52;)I
+
+    move-result v3
+
+    .line 172
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    .line 177
+    if-nez v3, :cond_8f
+
+    move-object v0, v2
+
+    .line 181
+    :cond_8f
+    iput-object v0, p0, Lcom/geode/launcher/GeometryDashActivity;->M:Ljava/lang/Integer;
+
+    .line 183
+    iput-boolean v4, p0, Lcom/geode/launcher/GeometryDashActivity;->L:Z
+
+    .line 185
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    .line 187
+    if-lt v0, v13, :cond_11c
+
+    .line 191
+    invoke-virtual {p0}, Landroid/app/Activity;->getDisplay()Landroid/view/Display;
+
+    move-result-object v0
+
+    .line 194
+    invoke-virtual {v0}, Landroid/view/Display;->getSupportedModes()[Landroid/view/Display$Mode;
+
+    move-result-object v9
+
+    .line 198
+    if-eqz v9, :cond_e7
+
+    .line 201
+    array-length v0, v9
+
+    .line 202
+    if-eqz v0, :cond_e7
+
+    .line 204
+    aget-object v0, v9, v6
+
+    .line 206
+    array-length v3, v9
+
+    .line 207
+    add-int/lit8 v10, v3, -0x1
+
+    .line 208
+    if-eqz v10, :cond_e8
+
+    .line 210
+    invoke-virtual {v0}, Landroid/view/Display$Mode;->getRefreshRate()F
+
+    move-result v5
+
+    .line 213
+    if-gt v4, v10, :cond_e8
+
+    move v3, v4
+
+    .line 217
+    :goto_b2
+    aget-object v7, v9, v3
+
+    .line 219
+    invoke-virtual {v7}, Landroid/view/Display$Mode;->getRefreshRate()F
+
+    move-result v8
+
+    .line 222
+    invoke-static {v5, v8}, Ljava/lang/Float;->compare(FF)I
+
+    move-result v11
+
+    .line 226
+    if-gez v11, :cond_c0
+
+    move-object v0, v7
+
+    move v5, v8
+
+    .line 231
+    :cond_c0
+    if-eq v3, v10, :cond_e8
+
+    .line 233
+    add-int/lit8 v3, v3, 0x1
+
+    .line 235
+    goto :goto_b2
+
+    :cond_c5
+    move-object v0, v1
+
+    .line 73
+    goto/16 :goto_42
+
+    .line 74
+    :cond_c8
+    sget-object v0, Lnb0;->h:Lnb0;
+
+    goto/16 :goto_42
+
+    .line 119
+    :cond_cc
+    const-string v5, "4_3"
+
+    invoke-virtual {v0, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    .line 124
+    if-eqz v0, :cond_e0
+
+    .line 127
+    const v0, 0x3faaaaab
+
+    .line 130
+    goto :goto_6c
+
+    .line 131
+    :cond_d8
+    const-string v5, "1_1"
+
+    invoke-virtual {v0, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    .line 136
+    if-nez v0, :cond_e4
+
+    .line 139
+    :cond_e0
+    const v0, 0x3fe28f5c  # 1.77f
+
+    .line 142
+    goto :goto_6c
+
+    .line 143
+    :cond_e4
+    const/high16 v0, 0x3f800000  # 1.0f
+
+    goto :goto_6c
+
+    :cond_e7
+    move-object v0, v2
+
+    .line 237
+    :cond_e8
+    if-eqz v0, :cond_166
+
+    .line 239
+    invoke-virtual {v0}, Landroid/view/Display$Mode;->getRefreshRate()F
+
+    move-result v3
+
+    .line 242
+    invoke-virtual {v0}, Landroid/view/Display$Mode;->getModeId()I
+
+    move-result v0
+
+    .line 246
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    const-string v7, "setupUIState: Forcing a refresh rate of "
+
+    invoke-direct {v5, v7}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 254
+    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+
+    .line 257
+    const-string v7, " (display "
+
+    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 262
+    invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    .line 265
+    const-string v0, ")"
+
+    invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 270
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 273
+    sget-object v5, Ljava/lang/System;->out:Ljava/io/PrintStream;
+
+    .line 276
+    invoke-virtual {v5, v0}, Ljava/io/PrintStream;->println(Ljava/lang/Object;)V
+
+    .line 279
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    .line 282
+    invoke-virtual {v0}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+
+    move-result-object v0
+
+    .line 286
+    iput v3, v0, Landroid/view/WindowManager$LayoutParams;->preferredRefreshRate:F
+
+    .line 297
+    :cond_11c
+    :goto_11c
+    iget-object v0, p0, Lcom/geode/launcher/GeometryDashActivity;->K:Lnb0;
+
+    .line 299
+    if-ne v0, v1, :cond_16e
+
+    .line 301
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    .line 303
+    if-lt v0, v13, :cond_16e
+
+    .line 305
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    .line 308
+    invoke-virtual {v0}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+
+    move-result-object v0
+
+    .line 312
+    invoke-static {v0, v4}, Llm;->h(Landroid/view/WindowManager$LayoutParams;I)V
+
+    .line 316
+    sget-object v0, Lcom/geode/launcher/utils/GeodeUtils;->INSTANCE:Lcom/geode/launcher/utils/GeodeUtils;
+
+    .line 318
+    invoke-virtual {v0, v4}, Lcom/geode/launcher/utils/GeodeUtils;->setHandleSafeArea(Z)V
+
+    .line 327
+    :goto_134
+    invoke-virtual {p0}, Lcom/geode/launcher/GeometryDashActivity;->s()V
+
+    .line 330
+    invoke-static {p0}, Lorg/fmod/FMOD;->init(Landroid/content/Context;)V
+
+    .line 333
+    invoke-super {p0, p1}, Lwf;->onCreate(Landroid/os/Bundle;)V
+
+    .line 336
+    sget-object v0, Lor0;->a:Ljava/util/LinkedHashMap;
+
+    .line 338
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v0
+
+    .line 341
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 345
+    :try_start_146
+    const-string v1, "omarstudios.neo_launcher"
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v0, v1, v3}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+    :try_end_14c
+    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_146 .. :try_end_14c} :catch_29b
+
+    .line 348
+    :try_start_14c
+    invoke-virtual {p0}, Lcom/geode/launcher/GeometryDashActivity;->r()V
+
+    .line 351
+    invoke-virtual {p0}, Lcom/geode/launcher/GeometryDashActivity;->v()V
+    :try_end_152
+    .catch Ljava/lang/UnsatisfiedLinkError; {:try_start_14c .. :try_end_152} :catch_18f
+    .catch Ljava/lang/Exception; {:try_start_14c .. :try_end_152} :catch_174
+
+    .line 354
+    invoke-virtual {p0}, Lrz;->b()Lyv1;
+
+    move-result-object v0
+
+    .line 357
+    new-instance v1, Lkl;
+
+    invoke-direct {v1, v12, p0, v6}, Lkl;-><init>(BLjava/lang/Object;Z)V
+
+    .line 363
+    invoke-virtual {v0, v1, p0}, Lyv1;->a(Lkl;Lbc1;)V
+
+    .line 366
+    iget-object v0, p0, Lcom/geode/launcher/GeometryDashActivity;->G:Lorg/cocos2dx/lib/Cocos2dxGLSurfaceView;
+
+    .line 368
+    if-eqz v0, :cond_165
+
+    .line 370
+    invoke-virtual {v0, v4}, Lorg/cocos2dx/lib/Cocos2dxGLSurfaceView;->setManualBackEvents(Z)V
+
+    .line 651
+    :cond_165
+    :goto_165
+    return-void
+
+    .line 290
+    :cond_166
+    sget-object v0, Ljava/lang/System;->out:Ljava/io/PrintStream;
+
+    .line 294
+    const-string v3, "setupUIState could not find a display to select refresh rate of..."
+
+    invoke-virtual {v0, v3}, Ljava/io/PrintStream;->println(Ljava/lang/Object;)V
+
+    goto :goto_11c
+
+    .line 322
+    :cond_16e
+    sget-object v0, Lcom/geode/launcher/utils/GeodeUtils;->INSTANCE:Lcom/geode/launcher/utils/GeodeUtils;
+
+    .line 324
+    invoke-virtual {v0, v6}, Lcom/geode/launcher/utils/GeodeUtils;->setHandleSafeArea(Z)V
+
+    goto :goto_134
+
+    .line 374
+    :catch_174
+    move-exception v0
+
+    move-object v1, v0
+
+    .line 375
+    const-string v0, "GeodeLauncher"
+
+    const-string v2, "Uncaught error during game load"
+
+    invoke-static {v0, v2, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 380
+    invoke-virtual {v1}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 383
+    if-nez v0, :cond_185
+
+    .line 386
+    const-string v0, "Unknown Exception"
+
+    .line 388
+    :cond_185
+    invoke-static {v1}, Lhs;->W(Ljava/lang/Throwable;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 391
+    sget-object v2, Lz61;->j:Lz61;
+
+    .line 394
+    invoke-virtual {p0, v2, v0, v1}, Lcom/geode/launcher/GeometryDashActivity;->u(Lz61;Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :goto_165
+
+    .line 398
+    :catch_18f
+    move-exception v0
+
+    move-object v5, v0
+
+    .line 399
+    const-string v0, "GeodeLauncher"
+
+    const-string v1, "Library linkage failure"
+
+    invoke-static {v0, v1, v5}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 404
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v0
+
+    .line 407
+    const-string v1, "omarstudios.neo_launcher"
+
+    invoke-virtual {v0, v1, v6}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+
+    move-result-object v7
+
+    .line 411
+    sget-object v0, Lor0;->a:Ljava/util/LinkedHashMap;
+
+    .line 414
+    invoke-virtual {v7}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 417
+    sget-object v8, La71;->a:Ljava/lang/String;
+
+    .line 423
+    iget-object v0, v7, Landroid/content/pm/PackageInfo;->applicationInfo:Landroid/content/pm/ApplicationInfo;
+
+    .line 425
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 428
+    iget v0, v0, Landroid/content/pm/ApplicationInfo;->flags:I
+
+    .line 430
+    const/high16 v1, 0x10000000
+
+    and-int/2addr v0, v1
+
+    const/high16 v1, 0x10000000
+
+    if-ne v0, v1, :cond_273
+
+    move v0, v4
+
+    .line 438
+    :goto_1b8
+    iget-object v1, v7, Landroid/content/pm/PackageInfo;->applicationInfo:Landroid/content/pm/ApplicationInfo;
+
+    .line 440
+    if-eqz v1, :cond_276
+
+    .line 442
+    iget-object v1, v1, Landroid/content/pm/ApplicationInfo;->splitSourceDirs:[Ljava/lang/String;
+
+    .line 444
+    if-eqz v1, :cond_276
+
+    .line 446
+    array-length v1, v1
+
+    .line 449
+    :goto_1c1
+    if-le v1, v4, :cond_279
+
+    move v1, v4
+
+    .line 454
+    :goto_1c4
+    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    .line 456
+    const/16 v3, 0x1c
+
+    if-lt v2, v3, :cond_27c
+
+    .line 460
+    invoke-virtual {v7}, Landroid/content/pm/PackageInfo;->getLongVersionCode()J
+
+    move-result-wide v2
+
+    .line 468
+    :goto_1ce
+    new-instance v9, Ljava/lang/StringBuilder;
+
+    const-string v10, "Geometry Dash metadata:\nSplit sources: "
+
+    invoke-direct {v9, v10}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 475
+    invoke-virtual {v9, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    .line 478
+    const-string v1, "\nExtracted libraries: "
+
+    invoke-virtual {v9, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 483
+    invoke-virtual {v9, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    .line 486
+    const-string v1, "\nLauncher architecture: "
+
+    invoke-virtual {v9, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 491
+    invoke-virtual {v9, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 494
+    const-string v1, "\nGame version: "
+
+    invoke-virtual {v9, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 499
+    invoke-virtual {v9, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    .line 502
+    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 505
+    const-string v2, "GeodeLauncher"
+
+    invoke-static {v2, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 509
+    invoke-virtual {v5}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 512
+    if-eqz v1, :cond_207
+
+    .line 515
+    const-string v2, "32-bit instead of 64-bit"
+
+    invoke-static {v1, v2, v6}, Lrt2;->b0(Ljava/lang/CharSequence;Ljava/lang/String;Z)Z
+
+    move-result v1
+
+    .line 520
+    if-eq v1, v4, :cond_25d
+
+    .line 523
+    :cond_207
+    invoke-virtual {v5}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 526
+    if-eqz v1, :cond_215
+
+    .line 529
+    const-string v2, "64-bit instead of 32-bit"
+
+    invoke-static {v1, v2, v6}, Lrt2;->b0(Ljava/lang/CharSequence;Ljava/lang/String;Z)Z
+
+    move-result v1
+
+    .line 534
+    if-eq v1, v4, :cond_25d
+
+    .line 537
+    :cond_215
+    const-string v1, "arm64-v8a"
+
+    .line 539
+    const-string v2, "arm64-v8a"
+
+    invoke-static {v8, v2}, Lv21;->L(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v2
+
+    .line 542
+    if-eqz v2, :cond_221
+
+    .line 547
+    const-string v1, "armeabi-v7a"
+
+    .line 548
+    :cond_221
+    iget-object v2, v7, Landroid/content/pm/PackageInfo;->applicationInfo:Landroid/content/pm/ApplicationInfo;
+
+    .line 550
+    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 553
+    iget-object v2, v2, Landroid/content/pm/ApplicationInfo;->nativeLibraryDir:Ljava/lang/String;
+
+    .line 555
+    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 558
+    invoke-static {v2, v1, v6}, Lrt2;->b0(Ljava/lang/CharSequence;Ljava/lang/String;Z)Z
+
+    move-result v3
+
+    .line 561
+    if-nez v3, :cond_25d
+
+    .line 564
+    const-string v3, "armeabi-v7a"
+
+    invoke-virtual {v1, v3}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    .line 567
+    if-eqz v3, :cond_241
+
+    .line 570
+    const-string v3, "/lib/arm/"
+
+    invoke-static {v2, v3, v6}, Lrt2;->b0(Ljava/lang/CharSequence;Ljava/lang/String;Z)Z
+
+    move-result v2
+
+    .line 575
+    if-nez v2, :cond_25d
+
+    .line 578
+    :cond_241
+    if-nez v0, :cond_282
+
+    .line 580
+    :try_start_243
+    invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
+
+    move-result-object v0
+
+    .line 583
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    .line 586
+    const-string v3, "lib/"
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 589
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 592
+    const-string v1, "/libcocos2dcpp.so"
+
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 595
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 598
+    invoke-virtual {v0, v1}, Landroid/content/res/AssetManager;->openNonAssetFd(Ljava/lang/String;)Landroid/content/res/AssetFileDescriptor;
+    :try_end_25d
+    .catch Ljava/lang/Exception; {:try_start_243 .. :try_end_25d} :catch_281
+
+    :cond_25d
+    move v0, v4
+
+    .line 605
+    :goto_25e
+    sget-boolean v1, La71;->b:Z
+
+    .line 607
+    if-eqz v0, :cond_287
+
+    .line 609
+    if-eqz v1, :cond_284
+
+    .line 611
+    sget-object v0, Lz61;->g:Lz61;
+
+    .line 636
+    :goto_266
+    invoke-virtual {v5}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 639
+    invoke-static {v5}, Lhs;->W(Ljava/lang/Throwable;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 643
+    invoke-virtual {p0, v0, v1, v2}, Lcom/geode/launcher/GeometryDashActivity;->u(Lz61;Ljava/lang/String;Ljava/lang/String;)V
+
+    goto/16 :goto_165
+
+    :cond_273
+    move v0, v6
+
+    .line 437
+    goto/16 :goto_1b8
+
+    :cond_276
+    move v1, v6
+
+    .line 448
+    goto/16 :goto_1c1
+
+    :cond_279
+    move v1, v6
+
+    .line 453
+    goto/16 :goto_1c4
+
+    .line 465
+    :cond_27c
+    iget v2, v7, Landroid/content/pm/PackageInfo;->versionCode:I
+
+    .line 467
+    int-to-long v2, v2
+
+    goto/16 :goto_1ce
+
+    .line 651
+    :catch_281
+    move-exception v0
+
+    :cond_282
+    move v0, v6
+
+    .line 604
+    goto :goto_25e
+
+    .line 614
+    :cond_284
+    sget-object v0, Lz61;->f:Lz61;
+
+    goto :goto_266
+
+    .line 617
+    :cond_287
+    invoke-virtual {v5}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 620
+    if-eqz v0, :cond_298
+
+    .line 623
+    const-string v1, "__gxx_personality_v0"
+
+    invoke-static {v0, v1, v6}, Lrt2;->b0(Ljava/lang/CharSequence;Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    .line 628
+    if-ne v0, v4, :cond_298
+
+    .line 631
+    sget-object v0, Lz61;->h:Lz61;
+
+    goto :goto_266
+
+    .line 634
+    :cond_298
+    sget-object v0, Lz61;->i:Lz61;
+
+    goto :goto_266
+
+    .line 648
+    :catch_29b
+    move-exception v0
+
+    invoke-virtual {p0, v2, v2, v2}, Lcom/geode/launcher/GeometryDashActivity;->u(Lz61;Ljava/lang/String;Ljava/lang/String;)V
+
+    goto/16 :goto_165
+.end method
+
+.method public final onDestroy()V
+    .registers 1
+
+    .line 1
+    invoke-super {p0}, Lwf;->onDestroy()V
+
+    .line 4
+    invoke-static {}, Lorg/fmod/FMOD;->close()V
+
+    .line 7
+    return-void
+.end method
+
+.method public final onPause()V
+    .registers 3
+
+    const/4 v1, 0x1
+
+    .line 1
+    invoke-super {p0}, Lwf;->onPause()V
+
+    .line 4
+    iput-boolean v1, p0, Lcom/geode/launcher/GeometryDashActivity;->I:Z
+
+    .line 7
+    sget-object v0, Lcom/customRobTop/BaseRobTopActivity;->INSTANCE:Lcom/customRobTop/BaseRobTopActivity;
+
+    .line 9
+    invoke-virtual {v0, v1}, Lcom/customRobTop/BaseRobTopActivity;->setPaused(Z)V
+
+    .line 12
+    iget-boolean v0, p0, Lcom/geode/launcher/GeometryDashActivity;->H:Z
+
+    .line 14
+    if-eqz v0, :cond_1e
+
+    .line 16
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/geode/launcher/GeometryDashActivity;->H:Z
+
+    .line 19
+    sget-object v0, Lorg/cocos2dx/lib/Cocos2dxHelper;->INSTANCE:Lorg/cocos2dx/lib/Cocos2dxHelper;
+
+    .line 21
+    invoke-virtual {v0}, Lorg/cocos2dx/lib/Cocos2dxHelper;->onPause()V
+
+    .line 24
+    iget-object v0, p0, Lcom/geode/launcher/GeometryDashActivity;->G:Lorg/cocos2dx/lib/Cocos2dxGLSurfaceView;
+
+    .line 26
+    if-eqz v0, :cond_1e
+
+    .line 28
+    invoke-virtual {v0}, Lorg/cocos2dx/lib/Cocos2dxGLSurfaceView;->onPause()V
+
+    .line 31
+    :cond_1e
+    return-void
+.end method
+
+.method public final onRestart()V
+    .registers 3
+
+    const/4 v1, 0x0
+
+    .line 1
+    invoke-super {p0}, Landroid/app/Activity;->onRestart()V
+
+    .line 4
+    iput-boolean v1, p0, Lcom/geode/launcher/GeometryDashActivity;->I:Z
+
+    .line 7
+    sget-object v0, Lcom/customRobTop/BaseRobTopActivity;->INSTANCE:Lcom/customRobTop/BaseRobTopActivity;
+
+    .line 9
+    invoke-virtual {v0, v1}, Lcom/customRobTop/BaseRobTopActivity;->setPaused(Z)V
+
+    .line 12
+    iget-boolean v0, p0, Lcom/geode/launcher/GeometryDashActivity;->H:Z
+
+    .line 14
+    if-nez v0, :cond_1e
+
+    .line 16
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/geode/launcher/GeometryDashActivity;->H:Z
+
+    .line 19
+    sget-object v0, Lorg/cocos2dx/lib/Cocos2dxHelper;->INSTANCE:Lorg/cocos2dx/lib/Cocos2dxHelper;
+
+    .line 21
+    invoke-virtual {v0}, Lorg/cocos2dx/lib/Cocos2dxHelper;->onResume()V
+
+    .line 24
+    iget-object v0, p0, Lcom/geode/launcher/GeometryDashActivity;->G:Lorg/cocos2dx/lib/Cocos2dxGLSurfaceView;
+
+    .line 26
+    if-eqz v0, :cond_1e
+
+    .line 28
+    invoke-virtual {v0}, Lorg/cocos2dx/lib/Cocos2dxGLSurfaceView;->onResume()V
+
+    .line 31
+    :cond_1e
+    return-void
+.end method
+
+.method public final onResume()V
+    .registers 3
+
+    const/4 v1, 0x0
+
+    .line 1
+    invoke-super {p0}, Lwf;->onResume()V
+
+    .line 4
+    iput-boolean v1, p0, Lcom/geode/launcher/GeometryDashActivity;->I:Z
+
+    .line 7
+    sget-object v0, Lcom/customRobTop/BaseRobTopActivity;->INSTANCE:Lcom/customRobTop/BaseRobTopActivity;
+
+    .line 9
+    invoke-virtual {v0, v1}, Lcom/customRobTop/BaseRobTopActivity;->setPaused(Z)V
+
+    .line 12
+    iget-boolean v0, p0, Lcom/geode/launcher/GeometryDashActivity;->J:Z
+
+    .line 14
+    if-eqz v0, :cond_22
+
+    .line 16
+    iget-boolean v0, p0, Lcom/geode/launcher/GeometryDashActivity;->H:Z
+
+    .line 18
+    if-nez v0, :cond_22
+
+    .line 20
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/geode/launcher/GeometryDashActivity;->H:Z
+
+    .line 23
+    sget-object v0, Lorg/cocos2dx/lib/Cocos2dxHelper;->INSTANCE:Lorg/cocos2dx/lib/Cocos2dxHelper;
+
+    .line 25
+    invoke-virtual {v0}, Lorg/cocos2dx/lib/Cocos2dxHelper;->onResume()V
+
+    .line 28
+    iget-object v0, p0, Lcom/geode/launcher/GeometryDashActivity;->G:Lorg/cocos2dx/lib/Cocos2dxGLSurfaceView;
+
+    .line 30
+    if-eqz v0, :cond_22
+
+    .line 32
+    invoke-virtual {v0}, Lorg/cocos2dx/lib/Cocos2dxGLSurfaceView;->onResume()V
+
+    .line 35
+    :cond_22
+    return-void
+.end method
+
+.method public final onWindowFocusChanged(Z)V
+    .registers 3
+
+    .line 1
+    invoke-super {p0, p1}, Landroid/app/Activity;->onWindowFocusChanged(Z)V
+
+    .line 4
+    iput-boolean p1, p0, Lcom/geode/launcher/GeometryDashActivity;->J:Z
+
+    .line 6
+    if-eqz p1, :cond_1a
+
+    .line 8
+    iget-boolean v0, p0, Lcom/geode/launcher/GeometryDashActivity;->I:Z
+
+    .line 10
+    if-nez v0, :cond_1a
+
+    .line 12
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lcom/geode/launcher/GeometryDashActivity;->H:Z
+
+    .line 15
+    sget-object v0, Lorg/cocos2dx/lib/Cocos2dxHelper;->INSTANCE:Lorg/cocos2dx/lib/Cocos2dxHelper;
+
+    .line 17
+    invoke-virtual {v0}, Lorg/cocos2dx/lib/Cocos2dxHelper;->onResume()V
+
+    .line 20
+    iget-object v0, p0, Lcom/geode/launcher/GeometryDashActivity;->G:Lorg/cocos2dx/lib/Cocos2dxGLSurfaceView;
+
+    .line 22
+    if-eqz v0, :cond_1a
+
+    .line 24
+    invoke-virtual {v0}, Lorg/cocos2dx/lib/Cocos2dxGLSurfaceView;->onResume()V
+
+    .line 27
+    :cond_1a
+    invoke-virtual {p0}, Lcom/geode/launcher/GeometryDashActivity;->s()V
+
+    .line 30
+    return-void
+.end method
+
+.method public final r()V
+    .registers 5
+
+    .line 1
+    invoke-virtual {p0}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
+
+    move-result-object v0
+
+    .line 6
+    new-instance v1, Ljava/io/File;
+
+    const-string v2, "game_version.txt"
+
+    invoke-direct {v1, v0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 12
+    sget-object v0, Lor0;->a:Ljava/util/LinkedHashMap;
+
+    .line 14
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v0
+
+    .line 17
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 21
+    invoke-static {v0}, Lor0;->b(Landroid/content/pm/PackageManager;)J
+
+    move-result-wide v2
+
+    .line 24
+    invoke-static {v2, v3}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 28
+    sget-object v2, Lfv;->a:Ljava/nio/charset/Charset;
+
+    .line 31
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 34
+    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 37
+    new-instance v3, Ljava/io/FileOutputStream;
+
+    invoke-direct {v3, v1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+
+    .line 42
+    :try_start_29
+    invoke-static {v3, v0, v2}, Lqk0;->g0(Ljava/io/FileOutputStream;Ljava/lang/String;Ljava/nio/charset/Charset;)V
+    :try_end_2c
+    .catchall {:try_start_29 .. :try_end_2c} :catchall_30
+
+    .line 45
+    invoke-virtual {v3}, Ljava/io/FileOutputStream;->close()V
+
+    .line 48
+    return-void
+
+    .line 49
+    :catchall_30
+    move-exception v0
+
+    .line 50
+    :try_start_31
+    throw v0
+    :try_end_32
+    .catchall {:try_start_31 .. :try_end_32} :catchall_32
+
+    .line 51
+    :catchall_32
+    move-exception v1
+
+    .line 52
+    invoke-static {v3, v0}, Lxr;->n(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+
+    .line 55
+    throw v1
+.end method
+
+.method public final runOnGLThread(Ljava/lang/Runnable;)V
+    .registers 3
+
+    .line 1
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 4
+    iget-object v0, p0, Lcom/geode/launcher/GeometryDashActivity;->G:Lorg/cocos2dx/lib/Cocos2dxGLSurfaceView;
+
+    .line 6
+    if-eqz v0, :cond_a
+
+    .line 8
+    invoke-virtual {v0, p1}, Landroid/opengl/GLSurfaceView;->queueEvent(Ljava/lang/Runnable;)V
+
+    .line 11
+    :cond_a
+    return-void
+.end method
+
+.method public final s()V
+    .registers 5
+
+    .line 1
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    .line 4
+    const/4 v1, 0x0
+
+    invoke-static {v0, v1}, Lbp1;->O(Landroid/view/Window;Z)V
+
+    .line 9
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v1
+
+    .line 12
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    .line 16
+    invoke-virtual {v0}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    move-result-object v0
+
+    .line 20
+    new-instance v2, Lat1;
+
+    invoke-direct {v2, v0}, Lat1;-><init>(Landroid/view/View;)V
+
+    .line 26
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    .line 28
+    const/16 v3, 0x23
+
+    if-lt v0, v3, :cond_2b
+
+    .line 32
+    new-instance v0, Lef3;
+
+    invoke-direct {v0, v1, v2}, Lef3;-><init>(Landroid/view/Window;Lat1;)V
+
+    .line 63
+    :goto_24
+    invoke-virtual {v0}, Leq1;->K()V
+
+    .line 66
+    invoke-virtual {v0}, Leq1;->X()V
+
+    .line 69
+    return-void
+
+    .line 38
+    :cond_2b
+    const/16 v3, 0x1e
+
+    if-lt v0, v3, :cond_35
+
+    .line 42
+    new-instance v0, Lef3;
+
+    invoke-direct {v0, v1, v2}, Lef3;-><init>(Landroid/view/Window;Lat1;)V
+
+    goto :goto_24
+
+    .line 48
+    :cond_35
+    const/16 v3, 0x1a
+
+    if-lt v0, v3, :cond_3f
+
+    .line 52
+    new-instance v0, Lcf3;
+
+    invoke-direct {v0, v1, v2}, Lcf3;-><init>(Landroid/view/Window;Lat1;)V
+
+    goto :goto_24
+
+    .line 58
+    :cond_3f
+    new-instance v0, Lcf3;
+
+    invoke-direct {v0, v1, v2}, Lcf3;-><init>(Landroid/view/Window;Lat1;)V
+
+    goto :goto_24
+.end method
+
+.method public final showDialog(Ljava/lang/String;Ljava/lang/String;)V
+    .registers 5
+
+    .line 1
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 4
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 7
+    new-instance v0, Lac;
+
+    const/4 v1, 0x3
+
+    invoke-direct {v0, p0, p1, p2, v1}, Lac;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;B)V
+
+    .line 13
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
+
+    .line 16
+    return-void
+.end method
+
+.method public final showEditTextDialog(Ljava/lang/String;Ljava/lang/String;IIII)V
+    .registers 9
+
+    .line 1
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 4
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 7
+    new-instance v0, Ljava/lang/Error;
+
+    const-string v1, "An operation is not implemented: Not yet implemented"
+
+    invoke-direct {v0, v1}, Ljava/lang/Error;-><init>(Ljava/lang/String;)V
+
+    .line 14
+    throw v0
+.end method
+
+.method public final t()Z
+    .registers 7
+
+    const/4 v1, 0x0
+
+    const/4 v0, 0x1
+
+    .line 1
+    sget-object v2, La71;->a:Ljava/lang/String;
+
+    .line 3
+    sget-object v2, La71;->d:Ljava/lang/String;
+
+    .line 5
+    invoke-virtual {p0}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
+
+    move-result-object v3
+
+    .line 10
+    invoke-virtual {v3}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 14
+    const-string v4, "launcher/"
+
+    invoke-static {v4, v2}, Lj23;->b(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 20
+    new-instance v4, Ljava/io/File;
+
+    invoke-direct {v4, v3, v2}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 24
+    invoke-virtual {v4}, Ljava/io/File;->exists()Z
+
+    move-result v2
+
+    .line 27
+    if-eqz v2, :cond_36
+
+    .line 33
+    invoke-virtual {v4}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 36
+    const-string v2, "Loading Geode from "
+
+    invoke-static {v2, v1}, Lj23;->b(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 40
+    sget-object v2, Ljava/lang/System;->out:Ljava/io/PrintStream;
+
+    .line 43
+    invoke-virtual {v2, v1}, Ljava/io/PrintStream;->println(Ljava/lang/Object;)V
+
+    .line 46
+    invoke-virtual {v4}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 49
+    invoke-static {v1}, Ljava/lang/System;->load(Ljava/lang/String;)V
+
+    .line 148
+    :goto_35
+    return v0
+
+    .line 54
+    :cond_36
+    invoke-static {p0}, La71;->c(Landroid/content/Context;)Ljava/io/File;
+
+    move-result-object v2
+
+    .line 57
+    if-eqz v2, :cond_95
+
+    .line 61
+    invoke-virtual {p0}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
+
+    move-result-object v3
+
+    .line 66
+    invoke-virtual {v3}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 70
+    new-instance v4, Ljava/io/File;
+
+    const-string v5, "copied"
+
+    invoke-direct {v4, v3, v5}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 76
+    invoke-virtual {v4}, Ljava/io/File;->exists()Z
+
+    move-result v3
+
+    .line 79
+    if-eqz v3, :cond_54
+
+    .line 82
+    invoke-static {v4}, Lqk0;->d0(Ljava/io/File;)Z
+
+    .line 85
+    :cond_54
+    invoke-virtual {v4}, Ljava/io/File;->mkdir()Z
+
+    .line 88
+    invoke-virtual {v4}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 93
+    new-instance v4, Ljava/io/File;
+
+    const-string v5, "Geode.so"
+
+    invoke-direct {v4, v3, v5}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 99
+    invoke-virtual {v2}, Ljava/io/File;->exists()Z
+
+    move-result v3
+
+    .line 102
+    if-eqz v3, :cond_95
+
+    .line 105
+    new-instance v3, Ljava/io/FileInputStream;
+
+    invoke-direct {v3, v2}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+
+    .line 110
+    new-instance v5, Ljava/io/FileOutputStream;
+
+    invoke-direct {v5, v4}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+
+    .line 115
+    invoke-static {v3, v5}, Lrc0;->a(Ljava/io/InputStream;Ljava/io/OutputStream;)V
+
+    .line 118
+    invoke-virtual {v4}, Ljava/io/File;->exists()Z
+
+    move-result v3
+
+    .line 121
+    if-eqz v3, :cond_95
+
+    .line 124
+    invoke-virtual {v4, v1}, Ljava/io/File;->setWritable(Z)Z
+
+    .line 127
+    invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 130
+    const-string v2, "Loading Geode from "
+
+    invoke-static {v2, v1}, Lj23;->b(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 134
+    sget-object v2, Ljava/lang/System;->out:Ljava/io/PrintStream;
+
+    .line 137
+    invoke-virtual {v2, v1}, Ljava/io/PrintStream;->println(Ljava/lang/Object;)V
+
+    .line 140
+    invoke-virtual {v4}, Ljava/io/File;->getPath()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 143
+    invoke-static {v1}, Ljava/lang/System;->load(Ljava/lang/String;)V
+
+    goto :goto_35
+
+    :cond_95
+    move v0, v1
+
+    .line 148
+    goto :goto_35
+.end method
+
+.method public final u(Lz61;Ljava/lang/String;Ljava/lang/String;)V
+    .registers 6
+
+    .line 1
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v0
+
+    .line 4
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 8
+    invoke-virtual {v0, v1}, Landroid/content/pm/PackageManager;->getLaunchIntentForPackage(Ljava/lang/String;)Landroid/content/Intent;
+
+    move-result-object v0
+
+    .line 12
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 16
+    const v1, 0x10008000
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->setFlags(I)Landroid/content/Intent;
+
+    .line 22
+    if-eqz p1, :cond_2e
+
+    .line 24
+    if-eqz p2, :cond_2e
+
+    .line 26
+    invoke-interface {p2}, Ljava/lang/CharSequence;->length()I
+
+    move-result v1
+
+    .line 29
+    if-eqz v1, :cond_2e
+
+    .line 32
+    const-string v1, "return_error"
+
+    invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/io/Serializable;)Landroid/content/Intent;
+
+    .line 37
+    const-string v1, "return_message"
+
+    invoke-virtual {v0, v1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    .line 42
+    const-string v1, "return_extended_message"
+
+    invoke-virtual {v0, v1, p3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    .line 47
+    :cond_2e
+    invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+
+    .line 50
+    return-void
+.end method
+
+.method public final v()V
+    .registers 3
+
+    new-instance v0, Ljava/lang/RuntimeException;
+
+    const-string v1, "Couldn\'t be decompiled."
+
+    invoke-direct {v0, v1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method
+
+.method public final x(Landroid/content/pm/PackageInfo;Ljava/lang/String;)V
+    .registers 5
+
+    new-instance v0, Ljava/lang/RuntimeException;
+
+    const-string v1, "Couldn\'t be decompiled."
+
+    invoke-direct {v0, v1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method
